@@ -1,0 +1,35 @@
+{% load trips_extras %}
+{% with r=result %}
+<div class="mb-2">
+  {% if r.status == 'fits' %}<span class="badge text-bg-success">✔ fits</span>
+  {% elif r.status == 'tight' %}<span class="badge text-bg-warning">⚠ tight</span>
+  {% else %}<span class="badge text-bg-danger">✖ too much</span>{% endif %}
+  <strong class="ms-1">{{ r.percent }} %</strong> <span class="text-muted small">of {{ r.available_minutes|minutes }}</span>
+</div>
+<div class="progress mb-2" style="height: 14px" role="progressbar" aria-valuenow="{{ r.percent }}" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar {% if r.status == 'fits' %}bg-success{% elif r.status == 'tight' %}bg-warning{% else %}bg-danger{% endif %}"
+       style="width: {{ r.utilisation|bar_width }}%"></div>
+</div>
+<ul class="list-unstyled small mb-2">
+  <li>🚗 Travel: {{ r.travel_minutes|minutes }}</li>
+  <li>☕ Breaks: {{ r.break_minutes|minutes }}</li>
+  <li>📍 Visits ({{ r.stop_count }} confirmed): {{ r.dwell_minutes|minutes }}</li>
+  <li>🛟 With 10 % buffer: <strong>{{ r.total_with_buffer|minutes }}</strong></li>
+</ul>
+{% if r.status == 'tight' %}
+  <div class="alert alert-warning py-2 small mb-2">Warning: the plan uses more than 90 % of your time window. Any delay will hurt.</div>
+{% elif r.status == 'too_much' %}
+  <div class="alert alert-danger py-2 small mb-2">The plan is too long by about {{ r.over_minutes|minutes }}
+    {% if r.days_used > r.days_available %}(it needs {{ r.days_used }} days, you have {{ r.days_available }}){% endif %}.</div>
+{% endif %}
+{% if shortening %}
+  <div class="small"><strong>Suggestion to shorten the plan:</strong>
+    <ol class="mb-1">
+      {% for s in shortening %}<li>Drop <em>{{ s.stop.poi.name }}</em> (👍−👎 = {{ s.stop.net_votes }}) – saves {{ s.saved_min|minutes }}</li>{% endfor %}
+    </ol>
+    {% if after.status == 'too_much' %}<span class="text-danger">Even then it is still too long – consider more days or a faster transport mode.</span>
+    {% else %}<span class="text-success">Then it {% if after.status == 'fits' %}fits{% else %}fits, but is tight{% endif %} ({{ after.percent }} %).</span>{% endif %}
+  </div>
+{% endif %}
+{% if r.estimated %}<div class="text-muted small mt-2">ℹ️ Travel times are estimates (no routing service answered). Add an OpenRouteService key for real routes.</div>{% endif %}
+{% endwith %}

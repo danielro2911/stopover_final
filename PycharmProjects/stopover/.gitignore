@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+staticfiles/
+.pytest_cache/
+.venv/
+submission/
+htmlcov/
+.coverage
+.idea/
+github_token*

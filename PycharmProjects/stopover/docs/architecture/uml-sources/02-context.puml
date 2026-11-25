@@ -1,0 +1,33 @@
+@startuml
+skinparam dpi 220
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam component {
+  BackgroundColor #EAF1FB
+  BorderColor #2F5496
+  ArrowColor #404040
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3864
+}
+left to right direction
+
+actor "Organiser" as O
+actor "Member" as M
+actor "Curator" as C
+
+component "StopOver\n<<system>>\nweb application for group\nroad trip planning" as S #D9E7F7
+
+component "Routing service\n<<external system>>\n(OpenRouteService)" as R #F2F2F2
+component "Geocoding service\n<<external system>>\n(Nominatim)" as G #F2F2F2
+component "POI source data\n<<external data>>\n(OpenStreetMap)" as D #F2F2F2
+
+O --> S : create trip, legs,\ninvite, final plan
+M --> S : join, interests,\nvote, view plan
+C --> S : maintain POIs\n(CSV, admin)
+S ..> R : request route\nand duration
+S ..> G : search places
+D ..> S : manual import\n(curated into CSV)
+@enduml

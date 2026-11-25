@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Legs{% endblock %}
+{% block content %}
+<h1 class="h4">Legs &amp; transport</h1>
+<p class="text-muted">Split your route into legs with waypoints and choose the transport mode per leg. The mode changes the travel time
+  and how far from the route stops are suggested.</p>
+<div class="row g-3 mb-4">
+  {% for leg in legs %}
+  <div class="col-12"><div class="card shadow-sm"><div class="card-body d-flex flex-wrap gap-3 justify-content-between align-items-center">
+    <div><span class="badge bg-secondary me-2">Leg {{ leg.order }}</span><strong>{{ leg.from_name }} → {{ leg.to_name }}</strong>
+      <span class="text-muted small ms-2">{{ leg.stops.count }} stop(s)</span></div>
+    {% if member.is_organizer %}
+    <div class="d-flex gap-2">
+      <form method="post" action="{% url 'trips:leg_mode' trip.code leg.id %}" class="d-flex gap-2">{% csrf_token %}
+        <select name="mode" class="form-select form-select-sm" onchange="this.form.submit()">
+          <option value="car" {% if leg.mode == 'car' %}selected{% endif %}>🚗 Car</option>
+          <option value="bike" {% if leg.mode == 'bike' %}selected{% endif %}>🚲 Bike</option>
+          <option value="hike" {% if leg.mode == 'hike' %}selected{% endif %}>🥾 Hiking</option>
+        </select>
+        <noscript><button class="btn btn-sm btn-outline-primary">Save</button></noscript>
+      </form>
+      {% if not forloop.last %}
+      <form method="post" action="{% url 'trips:leg_merge' trip.code leg.id %}">{% csrf_token %}
+        <button class="btn btn-sm btn-outline-secondary" title="Merge with the next leg">Merge ↓</button></form>
+      {% endif %}
+    </div>
+    {% else %}<span class="badge bg-info text-dark">{{ leg.get_mode_display }}</span>{% endif %}
+  </div></div></div>
+  {% endfor %}
+</div>
+{% if member.is_organizer %}
+<div class="card shadow-sm"><div class="card-header">Add a waypoint (splits a leg)</div><div class="card-body">
+  <form method="post" action="{% url 'trips:leg_split' trip.code %}" class="row g-2 align-items-end">{% csrf_token %}
+    <div class="col-md-5"><label class="form-label small">Split leg</label>
+      <select name="leg" class="form-select">{% for leg in legs %}<option value="{{ leg.id }}">Leg {{ leg.order }}: {{ leg.from_name }} → {{ leg.to_name }}</option>{% endfor %}</select></div>
+    <div class="col-md-5"><label class="form-label small">New waypoint (town or “lat, lon”)</label>
+      <input name="place" class="form-control" required maxlength="120" placeholder="e.g. Cochem"></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
+  </form>
+  <div class="form-text mt-2">Splitting or merging resets the stop suggestions of the affected leg.</div>
+</div></div>
+{% else %}<div class="text-muted small">Only the organiser can change legs and transport modes.</div>{% endif %}
+{% endblock %}

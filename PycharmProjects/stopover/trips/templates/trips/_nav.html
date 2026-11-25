@@ -1,0 +1,8 @@
+<ul class="nav nav-pills mb-4 flex-wrap">
+  <li class="nav-item"><a class="nav-link {% if nav == 'detail' %}active{% endif %}" href="{% url 'trips:detail' trip.code %}">Overview</a></li>
+  <li class="nav-item"><a class="nav-link {% if nav == 'interests' %}active{% endif %}" href="{% url 'trips:interests' trip.code %}">Interests</a></li>
+  <li class="nav-item"><a class="nav-link {% if nav == 'legs' %}active{% endif %}" href="{% url 'trips:legs' trip.code %}">Legs &amp; transport</a></li>
+  <li class="nav-item"><a class="nav-link {% if nav == 'suggestions' %}active{% endif %}" href="{% url 'trips:suggestions' trip.code %}">Stops &amp; voting</a></li>
+  <li class="nav-item"><a class="nav-link {% if nav == 'budget' %}active{% endif %}" href="{% url 'trips:budget' trip.code %}">Time budget</a></li>
+  <li class="nav-item"><a class="nav-link {% if nav == 'plan' %}active{% endif %}" href="{% url 'trips:plan' trip.code %}">Final plan</a></li>
+</ul>

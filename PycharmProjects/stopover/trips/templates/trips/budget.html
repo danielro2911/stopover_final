@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load trips_extras %}
+{% block title %}Time budget{% endblock %}
+{% block content %}
+<h1 class="h4">Time budget check</h1>
+<p class="text-muted">Travel time + breaks + visit time of all <strong>confirmed</strong> stops, with a 10 % buffer, compared with your time window
+  ({{ trip.days }} day(s) × {{ trip.daily_hours }} active hours).</p>
+<div class="row g-4">
+  <div class="col-lg-5"><div class="card shadow-sm"><div class="card-body" id="budget"
+       hx-get="{% url 'trips:budget_partial' trip.code %}" hx-trigger="every 15s" hx-swap="innerHTML">
+    {% include "trips/_budget.html" %}
+  </div></div></div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm"><div class="card-header">Day by day (preview)</div><div class="card-body">
+      {% for day in result.days %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><strong>Day {{ day.index }} · {{ day.date|date:"D j M" }}</strong>
+            <span class="small text-muted">{{ day.utilisation|pct }} of the day</span></div>
+          <div class="progress" style="height: 8px"><div class="progress-bar {% if day.utilisation > 1 %}bg-danger{% elif day.utilisation > 0.9 %}bg-warning{% else %}bg-success{% endif %}" style="width: {{ day.utilisation|bar_width }}%"></div></div>
+        </div>
+      {% empty %}<p class="text-muted">Nothing planned yet.</p>{% endfor %}
+      <a class="btn btn-primary" href="{% url 'trips:plan' trip.code %}">Open the final plan</a>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

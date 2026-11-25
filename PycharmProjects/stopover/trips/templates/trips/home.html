@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4 align-items-stretch">
+  <div class="col-lg-7">
+    <div class="card h-100 shadow-sm"><div class="card-body p-4">
+      <h1 class="h2">Plan your road trip together – with a time budget that adds up.</h1>
+      <p class="lead">StopOver suggests stops that match everybody's interests, lets the group vote, and checks whether
+        driving time <em>plus</em> visits really fit into your time window.</p>
+      <a class="btn btn-primary btn-lg" href="{% url 'trips:create' %}">Create a trip</a>
+    </div></div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card h-100 shadow-sm"><div class="card-body p-4">
+      <h2 class="h5">Join with an invitation code</h2>
+      <p class="text-muted small">No account needed – just a code or link from your friend.</p>
+      <form method="post" action="{% url 'trips:join_code' %}">{% csrf_token %}
+        <div class="input-group">
+          <input class="form-control" name="code" placeholder="Invitation code" required maxlength="24">
+          <button class="btn btn-outline-primary">Join</button>
+        </div>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

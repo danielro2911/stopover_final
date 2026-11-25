@@ -1,0 +1,124 @@
+StopOver - test report, created 2026-11-20 10:14
+======================================================================
+
+1. Unit, integration and flow tests with coverage
+----------------------------------------------------------------------
+$ /usr/bin/python -m pytest -v -p no:cacheprovider --cov=trips --cov=pois --cov-report=term-missing
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+django: version: 5.2.19, settings: config.settings_test (from ini)
+rootdir: /home/claude/upload/stopover
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, django-4.14.0, cov-7.1.0
+collecting ... collected 48 items / 1 deselected / 47 selected
+
+tests/test_budget.py::test_compute_budget_without_stops PASSED           [  2%]
+tests/test_budget.py::test_only_confirmed_stops_count PASSED             [  4%]
+tests/test_budget.py::test_changing_mode_changes_time PASSED             [  6%]
+tests/test_budget.py::test_shortening_removes_worst_stop_first PASSED    [  8%]
+tests/test_flow.py::test_create_trip_flow PASSED                         [ 10%]
+tests/test_flow.py::test_create_trip_rejects_unknown_place PASSED        [ 12%]
+tests/test_flow.py::test_join_without_account_and_member_limit PASSED    [ 14%]
+tests/test_flow.py::test_invalid_expired_and_closed_codes PASSED         [ 17%]
+tests/test_flow.py::test_join_rate_limit PASSED                          [ 19%]
+tests/test_flow.py::test_non_members_are_sent_to_join_page PASSED        [ 21%]
+tests/test_flow.py::test_only_organizer_can_change_legs PASSED           [ 23%]
+tests/test_flow.py::test_rejoin_link PASSED                              [ 25%]
+tests/test_flow.py::test_split_and_merge_legs PASSED                     [ 27%]
+tests/test_flow.py::test_suggestions_match_interests_and_corridor PASSED [ 29%]
+tests/test_flow.py::test_group_interests_widen_the_match PASSED          [ 31%]
+tests/test_flow.py::test_corridor_depends_on_mode PASSED                 [ 34%]
+tests/test_flow.py::test_vote_toggle_and_one_vote_per_member PASSED      [ 36%]
+tests/test_flow.py::test_vote_htmx_returns_partial_and_full_page_redirects PASSED [ 38%]
+tests/test_flow.py::test_cannot_vote_on_foreign_trip PASSED              [ 40%]
+tests/test_flow.py::test_full_user_flow_with_shipped_poi_data PASSED     [ 42%]
+tests/test_flow.py::test_every_page_renders PASSED                       [ 44%]
+tests/test_flow.py::test_purge_expired_trips PASSED                      [ 46%]
+tests/test_flow.py::test_dashboard_buttons_lead_somewhere_useful PASSED  [ 48%]
+tests/test_pois_import.py::test_import_create_update_and_relink PASSED   [ 51%]
+tests/test_pois_import.py::test_semicolon_and_decimal_comma_from_german_excel PASSED [ 53%]
+tests/test_pois_import.py::test_errors_are_reported_and_nothing_is_saved PASSED [ 55%]
+tests/test_pois_import.py::test_deactivate_missing_and_dry_run PASSED    [ 57%]
+tests/test_pois_import.py::test_export_roundtrip PASSED                  [ 59%]
+tests/test_pois_import.py::test_shipped_sample_data_is_valid PASSED      [ 61%]
+tests/test_budget.py::test_tc01_simple_car_leg_fits PASSED               [ 63%]
+tests/test_budget.py::test_tc02_hike_with_two_stops_fits PASSED          [ 65%]
+tests/test_budget.py::test_tc03_tight_warning PASSED                     [ 68%]
+tests/test_budget.py::test_tc04_too_much PASSED                          [ 70%]
+tests/test_budget.py::test_buffer_is_kept_free_every_day PASSED          [ 72%]
+tests/test_budget.py::test_travel_continues_on_next_day PASSED           [ 74%]
+tests/test_budget.py::test_stop_is_not_split_and_moves_to_next_day PASSED [ 76%]
+tests/test_budget.py::test_more_days_than_available_is_too_much PASSED   [ 78%]
+tests/test_budget.py::test_empty_plan PASSED                             [ 80%]
+tests/test_budget.py::test_threshold_edges[490-fits] PASSED              [ 82%]
+tests/test_budget.py::test_threshold_edges[492-tight] PASSED             [ 85%]
+tests/test_budget.py::test_threshold_edges[545-tight] PASSED             [ 87%]
+tests/test_budget.py::test_threshold_edges[546-too_much] PASSED          [ 89%]
+tests/test_geo_routing.py::test_haversine_cologne_bonn PASSED            [ 91%]
+tests/test_geo_routing.py::test_point_to_segment_on_and_off_route PASSED [ 93%]
+tests/test_geo_routing.py::test_estimate_depends_on_mode PASSED          [ 95%]
+tests/test_geo_routing.py::test_get_route_is_cached_and_falls_back PASSED [ 97%]
+tests/test_geo_routing.py::test_geocode_local_latlon_and_unknown PASSED  [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                               Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------
+pois/__init__.py                                       0      0   100%
+pois/admin.py                                         27      4    85%   25, 28, 32, 36
+pois/apps.py                                           4      0   100%
+pois/importer.py                                     113     16    86%   46, 62-63, 71, 88-89, 91-92, 96-98, 104-106, 120-121
+pois/management/__init__.py                            0      0   100%
+pois/management/commands/__init__.py                   0      0   100%
+pois/management/commands/export_pois.py               11     11     0%   1-16
+pois/management/commands/load_pois.py                 28      5    82%   26, 31-34
+pois/migrations/0001_initial.py                        6      0   100%
+pois/migrations/__init__.py                            0      0   100%
+pois/models.py                                        34      0   100%
+trips/__init__.py                                      0      0   100%
+trips/access.py                                       47      4    91%   18, 63-65
+trips/admin.py                                        17      0   100%
+trips/apps.py                                          3      0   100%
+trips/forms.py                                        48      1    98%   39
+trips/management/__init__.py                           0      0   100%
+trips/management/commands/__init__.py                  0      0   100%
+trips/management/commands/purge_expired_trips.py       8      0   100%
+trips/migrations/0001_initial.py                       9      0   100%
+trips/migrations/__init__.py                           0      0   100%
+trips/models.py                                      102      5    95%   51, 68, 83, 102, 130
+trips/services/__init__.py                             0      0   100%
+trips/services/budget.py                             163      2    99%   63, 236
+trips/services/geo.py                                 17      0   100%
+trips/services/geocoding.py                           65     20    69%   46-47, 58, 62-80, 86, 88, 93
+trips/services/routing.py                             36      4    89%   34-42
+trips/services/suggestions.py                         58      4    93%   80-83
+trips/services/voting.py                              20      1    95%   9
+trips/templatetags/__init__.py                         0      0   100%
+trips/templatetags/trips_extras.py                    16      0   100%
+trips/urls.py                                          4      0   100%
+trips/views.py                                       248     46    81%   52-53, 56, 70, 88, 125-129, 135-137, 165-172, 181-183, 207-208, 254-255, 260, 287-301, 307-310, 347
+--------------------------------------------------------------------------------
+TOTAL                                               1084    123    89%
+======================= 47 passed, 1 deselected in 2.58s =======================
+
+(exit code 0)
+
+2. Browser end-to-end test (Playwright, Chromium)
+----------------------------------------------------------------------
+$ /usr/bin/python -m pytest -m e2e -v -p no:cacheprovider
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+django: version: 5.2.19, settings: config.settings_test (from ini)
+rootdir: /home/claude/upload/stopover
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, django-4.14.0, cov-7.1.0
+collecting ... collected 48 items / 47 deselected / 1 selected
+
+tests/e2e/test_browser_flow.py::test_group_plans_a_trip_in_the_browser PASSED [100%]
+
+======================= 1 passed, 47 deselected in 5.98s =======================
+
+(exit code 0)

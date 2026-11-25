@@ -1,0 +1,22 @@
+id,title,requirement,moscow,planned_week,status
+T-01,Repository skeleton settings CI,-,Must,1,Done
+T-02,POI and category models with admin,O4,Must,1,Done
+T-03,CSV import and export for POIs,O4,Must,1,Done
+T-04,Create trip with place lookup,FR-01,Must,2,Done
+T-05,Invitation link and joining without account,FR-02 FR-03,Must,2,Done
+T-06,Rate limit for joining,NFR-04,Must,2,Done
+T-07,Interest selection,FR-04,Must,3,Done
+T-08,Legs and transport mode per leg,FR-05 FR-06,Must,3,Done
+T-09,Routing adapter with cache and fallback,NFR-06,Should,4,Done
+T-10,Time budget calculation,FR-09 FR-10,Must,4,Done
+T-11,Interest matching and stop suggestions,FR-07,Must,5,Done
+T-12,Voting,FR-08,Must,6,Done
+T-13,Time budget page with warning,FR-09 FR-10,Must,6,Done
+T-14,Final plan and read-only share link,FR-12,Must,7,Done
+T-15,Shortening suggestion,FR-11,Should,7,Done
+T-16,HTMX partial updates,FR-16,Should,7,Done
+T-17,Manual add and remove of stops,FR-13,Could,7,Done
+T-18,End-to-end browser test,Test concept,Should,8,Done
+T-19,Technical debt list and code documentation,-,Must,8,Done
+T-20,Map view,FR-14,Won't (MVP),-,Backlog
+T-21,PDF export,FR-15,Won't (MVP),-,Backlog

@@ -1,0 +1,64 @@
+@startuml
+skinparam dpi 220
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EAF1FB
+  BorderColor #2F5496
+  ArrowColor #404040
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3864
+}
+skinparam rectangle {
+  BackgroundColor #FBFBF3
+  BorderColor #7F7F7F
+}
+left to right direction
+
+actor "Member" as M
+actor "Organiser" as O
+actor "Curator" as C
+actor "Guest (read-only link)" as G
+M <|-- O
+
+rectangle "StopOver" {
+  usecase "Create trip" as UC1
+  usecase "Generate and share\ninvitation" as UC2
+  usecase "Define legs and\ntransport mode" as UC3
+  usecase "Add / remove stops\nmanually" as UC4
+  usecase "Delete trip" as UC5
+
+  usecase "Join trip" as UC6
+  usecase "Select interests" as UC7
+  usecase "View stop suggestions" as UC8
+  usecase "Vote on stops" as UC9
+  usecase "Check time budget" as UC10
+  usecase "Show shortening\nsuggestions" as UC11
+  usecase "View final plan" as UC12
+
+  usecase "Maintain POIs" as UC13
+  usecase "View shared plan" as UC14
+}
+
+O --> UC1
+O --> UC3
+O --> UC4
+O --> UC5
+UC1 ..> UC2 : <<include>>
+
+M --> UC6
+M --> UC7
+M --> UC8
+M --> UC9
+M --> UC10
+M --> UC12
+UC8 ..> UC7 : <<include>>
+UC11 .u.> UC10 : <<extend>>\n[plan exceeds time window]
+
+C --> UC13
+G --> UC14
+@enduml

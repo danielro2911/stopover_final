@@ -1,0 +1,39 @@
+@startuml
+skinparam dpi 220
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam activity {
+  BackgroundColor #EAF1FB
+  BorderColor #2F5496
+  ArrowColor #404040
+}
+skinparam swimlane {
+  BorderColor #7F7F7F
+}
+|Organiser|
+start
+:Create trip\n(start, destination,\ntime window);
+:Share invitation link / code;
+|Member|
+:Join with a display name\n(no account);
+|Organiser|
+|Member|
+:Select interests;
+|Organiser|
+:Split route into legs,\nchoose transport mode per leg;
+|StopOver|
+:Suggest stops from the\ncurated POI database;
+|Member|
+repeat
+  :Vote on stops\n(thumbs up / down);
+  |StopOver|
+  :Recalculate time budget;
+  |Member|
+repeat while (plan exceeds the time window?) is (yes: drop\nsuggested stops) not (no)
+|StopOver|
+:Create final plan\n(day by day with times);
+|Member|
+:View / share plan;
+stop
+@enduml

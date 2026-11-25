@@ -1,0 +1,32 @@
+# Quick start:  docker compose up -d db      (only the database, run Django locally)
+#          or:  docker compose up --build    (database + web app on http://localhost:8000)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: stopover
+      POSTGRES_USER: stopover
+      POSTGRES_PASSWORD: stopover
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  web:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: change-me-in-production
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      POSTGRES_DB: stopover
+      POSTGRES_USER: stopover
+      POSTGRES_PASSWORD: stopover
+      POSTGRES_HOST: db
+      ORS_API_KEY: ""
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

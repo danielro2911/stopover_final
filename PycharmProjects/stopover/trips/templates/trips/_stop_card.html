@@ -1,0 +1,32 @@
+<div class="card stop-card mb-2 {% if stop.net >= need %}border-success{% elif stop.net < 0 %}border-danger{% endif %}" id="stop-{{ stop.id }}">
+  <div class="card-body py-2">
+    <div class="d-flex flex-wrap justify-content-between gap-2">
+      <div>
+        <strong>{{ stop.poi.name }}</strong>
+        {% for c in stop.poi.categories.all %}<span class="badge text-bg-light border badge-cat">{{ c.icon }} {{ c.name }}</span>{% endfor %}
+        <div class="small text-muted">{{ stop.poi.description }}</div>
+        <div class="small">⏱ visit ≈ {{ stop.poi.dwell_minutes }} min · detour ≈ {{ stop.detour_min }} min ({{ stop.offset_km }} km off route)
+          {% if stop.match_score %}· 🎯 matches {{ stop.match_score|floatformat:"-2" }}{% endif %}
+          · <a href="{{ stop.poi.maps_url }}" target="_blank" rel="noopener">map</a></div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <form method="post" action="{% url 'trips:vote' trip.code stop.id %}"
+              hx-post="{% url 'trips:vote' trip.code stop.id %}" hx-target="#stop-{{ stop.id }}" hx-swap="outerHTML">
+          {% csrf_token %}<input type="hidden" name="value" value="up">
+          <button class="btn btn-sm {% if stop.my_vote == 1 %}btn-success{% else %}btn-outline-success{% endif %}" aria-label="Thumbs up">👍 {{ stop.ups }}</button>
+        </form>
+        <form method="post" action="{% url 'trips:vote' trip.code stop.id %}"
+              hx-post="{% url 'trips:vote' trip.code stop.id %}" hx-target="#stop-{{ stop.id }}" hx-swap="outerHTML">
+          {% csrf_token %}<input type="hidden" name="value" value="down">
+          <button class="btn btn-sm {% if stop.my_vote == -1 %}btn-danger{% else %}btn-outline-danger{% endif %}" aria-label="Thumbs down">👎 {{ stop.downs }}</button>
+        </form>
+        {% if member.is_organizer %}
+        <form method="post" action="{% url 'trips:stop_remove' trip.code stop.id %}" onsubmit="return confirm('Remove this stop?');">
+          {% csrf_token %}<button class="btn btn-sm btn-link text-muted" title="Remove stop">✕</button></form>
+        {% endif %}
+      </div>
+    </div>
+    <div class="small mt-1">{% if stop.net >= need %}<span class="text-success">✔ confirmed (counts in the time budget)</span>
+      {% else %}<span class="text-muted">not confirmed yet – needs more 👍 than 👎</span>{% endif %}</div>
+  </div>
+</div>

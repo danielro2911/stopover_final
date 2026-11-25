@@ -1,0 +1,43 @@
+@startuml
+skinparam dpi 220
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam maxMessageSize 150
+skinparam sequence {
+  ParticipantBackgroundColor #EAF1FB
+  ParticipantBorderColor #2F5496
+  LifeLineBorderColor #7F7F7F
+  ArrowColor #404040
+}
+participant "Browser\n(HTMX)" as B
+participant "Views" as V
+participant "Time budget" as T
+participant "Routing\nadapter" as R
+participant "Cache" as C
+participant "OpenRoute-\nService" as X
+
+B -> V : GET /budget/partial/\nafter a vote or every 15 s
+V -> T : compute_budget(trip)
+loop every section: start, confirmed stops, end
+  T -> R : get_route(mode, a, b)
+  R -> C : lookup
+  alt cache miss
+    R -> X : directions request\n(only with API key)
+    alt service answers
+      X --> R : distance, duration
+    else error or no key
+      R -> R : estimate from\nstraight-line distance
+    end
+    R -> C : store result
+  end
+  R --> T : distance, duration,\nestimated?
+end
+T -> T : add breaks and visits,\nplace into days, add buffer
+T --> V : utilisation, status, days
+opt status = too much
+  V -> T : suggest_shortening(trip)
+  T --> V : stops to drop
+end
+V --> B : budget box (HTML partial)
+@enduml

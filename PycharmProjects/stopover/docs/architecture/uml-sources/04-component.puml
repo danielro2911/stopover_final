@@ -1,0 +1,113 @@
+@startuml
+skinparam dpi 220
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam componentStyle uml2
+skinparam nodesep 25
+skinparam ranksep 40
+skinparam component {
+  BackgroundColor #EAF1FB
+  BorderColor #2F5496
+  ArrowColor #404040
+}
+skinparam package {
+  BackgroundColor #FBFBF3
+  BorderColor #7F7F7F
+  FontStyle bold
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3864
+}
+skinparam database {
+  BackgroundColor #F2F2F2
+  BorderColor #595959
+}
+top to bottom direction
+
+package "Presentation (browser)" {
+  [Pages and partials\nTemplates, Bootstrap, HTMX] as UI
+}
+
+package "Web layer (Django)" {
+  [Views and forms] as VW
+  [Access control] as AC
+}
+
+package "Service layer (trips/services)" {
+  [Suggestions] as SG
+  [Voting] as VO
+  [Time budget] as TB
+  [Geometry] as GE
+}
+
+package "Infrastructure layer" {
+  [Models / ORM] as MO
+  [Routing adapter] as RA
+  [Geocoding adapter] as GA
+  [POI import] as PI
+  [Cache] as CA
+}
+
+database "PostgreSQL" as DB
+[OpenRouteService\n<<external>>] as ORS #F2F2F2
+[Nominatim\n<<external>>] as NOM #F2F2F2
+[CSV files\ndata/*.csv\n<<artifact>>] as CSV #F2F2F2
+
+() "HTTP / HTML" as IHTTP
+() "Session" as ISES
+() "Suggestions" as ISUG
+() "Voting" as IVOTE
+() "Budget" as IBUD
+() "Geometry" as IGEO
+() "Data access" as IDATA
+() "RoutingProvider" as IROUTE
+() "GeocodingProvider" as IGEOC
+() "Cache" as ICACHE
+() "REST (directions)" as IORS
+() "REST (search)" as INOM
+() "SQL" as ISQL
+
+VW -up- IHTTP
+UI ..> IHTTP
+
+AC -up- ISES
+AC ..> IDATA
+VW ..> ISES
+
+SG -up- ISUG
+VW ..> ISUG
+VO -up- IVOTE
+VW ..> IVOTE
+TB -up- IBUD
+VW ..> IBUD
+
+GE -up- IGEO
+SG ..> IGEO
+
+MO -up- IDATA
+VW ..> IDATA
+SG ..> IDATA
+VO ..> IDATA
+TB ..> IDATA
+PI ..> IDATA
+
+RA -up- IROUTE
+TB ..> IROUTE
+GA -up- IGEOC
+VW ..> IGEOC
+
+CA -up- ICACHE
+RA ..> ICACHE
+GA ..> ICACHE
+
+ORS -up- IORS
+RA ..> IORS
+NOM -up- INOM
+GA ..> INOM
+DB -up- ISQL
+MO ..> ISQL
+PI ..> CSV : reads
+GA ..> CSV : places.csv
+@enduml

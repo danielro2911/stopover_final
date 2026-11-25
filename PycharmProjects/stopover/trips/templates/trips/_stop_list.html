@@ -1,0 +1,5 @@
+{% for leg, stops in groups %}
+  <h2 class="h6 mt-3">Leg {{ leg.order }}: {{ leg.from_name }} → {{ leg.to_name }} <span class="badge bg-secondary">{{ leg.get_mode_display }}</span></h2>
+  {% for stop in stops %}{% include "trips/_stop_card.html" %}
+  {% empty %}<p class="text-muted small">No stops yet for this leg.</p>{% endfor %}
+{% endfor %}

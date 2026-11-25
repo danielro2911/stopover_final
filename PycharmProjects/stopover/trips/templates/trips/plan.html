@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load trips_extras %}
+{% block title %}Plan{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3">
+  <div>
+    <h1 class="h3 mb-0">{{ trip.title }}</h1>
+    <div class="text-muted">{{ trip.start_name }} → {{ trip.dest_name }} · {{ trip.days }} day(s)</div>
+  </div>
+  <div>
+    {% if result.status == 'fits' %}<span class="badge text-bg-success fs-6">fits ({{ result.percent }} %)</span>
+    {% elif result.status == 'tight' %}<span class="badge text-bg-warning fs-6">tight ({{ result.percent }} %)</span>
+    {% else %}<span class="badge text-bg-danger fs-6">too long ({{ result.percent }} %)</span>{% endif %}
+    <button class="btn btn-sm btn-outline-secondary ms-2 d-print-none" onclick="window.print()">Print</button>
+  </div>
+</div>
+
+{% if result.status == 'too_much' %}
+  <div class="alert alert-danger">This plan does not fit into your time window. See the <a href="{% if not public %}{% url 'trips:budget' trip.code %}{% else %}#{% endif %}">time budget</a> for shortening suggestions.</div>
+{% endif %}
+
+{% for day in result.days %}
+  <div class="card shadow-sm mb-3"><div class="card-header d-flex justify-content-between">
+    <strong>Day {{ day.index }} · {{ day.date|date:"l, j F Y" }}</strong><span class="text-muted small">{{ day.planned_minutes|minutes }} planned</span></div>
+    <div class="card-body"><div class="timeline">
+      {% for item in day.items %}
+        <div class="item {{ item.kind }}">
+          <span class="text-muted">{{ item.start|clock }}–{{ item.end|clock }}</span>
+          {% if item.kind == 'stop' %}📍 <strong>{{ item.label }}</strong>{% else %}🚗 {{ item.label }}{% if item.continued %} <em>(continued)</em>{% endif %}{% endif %}
+          <div class="small text-muted">{{ item.detail }}</div>
+        </div>
+      {% endfor %}
+      <div class="small text-muted">Reserve at the end of the day: about 10 % of the day kept free as buffer</div>
+    </div></div>
+  </div>
+{% empty %}
+  <div class="alert alert-info">Nothing planned yet. Choose interests, generate suggestions and vote.</div>
+{% endfor %}
+
+{% if not public %}
+<div class="card shadow-sm d-print-none"><div class="card-body">
+  <label class="form-label small text-muted">Read-only link to share this plan (anyone with the link can view it):</label>
+  <input class="form-control" readonly value="{{ share_url }}" onclick="this.select()">
+</div></div>
+{% endif %}
+{% endblock %}

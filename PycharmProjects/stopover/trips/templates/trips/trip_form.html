@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}New trip{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+<div class="card shadow-sm"><div class="card-body p-4">
+  <h1 class="h3 mb-3">Create a trip</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+    {% for e in form.non_field_errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    <button class="btn btn-primary">Create trip</button>
+  </form>
+</div></div>
+</div></div>
+<script>
+  // Bootstrap look for Django form widgets
+  document.querySelectorAll("form input, form select, form textarea").forEach(function (el) {
+    if (el.type !== "checkbox" && el.type !== "hidden") el.classList.add("form-control");
+  });
+</script>
+{% endblock %}

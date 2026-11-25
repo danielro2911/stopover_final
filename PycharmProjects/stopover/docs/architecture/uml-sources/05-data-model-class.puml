@@ -1,0 +1,72 @@
+@startuml
+skinparam dpi 220
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #EAF1FB
+  BorderColor #2F5496
+  ArrowColor #404040
+  HeaderBackgroundColor #D5E3F5
+}
+hide empty methods
+
+class Trip {
+  code : String <<unique>>
+  planToken : String <<unique>>
+  title : String
+  startName, destName : String
+  startLat/Lon, destLat/Lon : Float
+  startDatetime : DateTime
+  days : Integer [1..14]
+  dailyHours : Integer [4..14]
+  inviteActive : Boolean
+  expiresAt : DateTime
+}
+class Member {
+  displayName : String
+  token : UUID <<unique>>
+  isOrganizer : Boolean
+}
+class Leg {
+  order : Integer
+  fromName, toName : String
+  fromLat/Lon, toLat/Lon : Float
+  mode : {car, bike, hike}
+}
+class Stop {
+  position : Float [0..1]
+  offsetKm : Float
+  detourMin : Integer
+  matchScore : Float [0..1]
+  manual : Boolean
+}
+class Vote {
+  value : {+1, -1}
+}
+class POI {
+  slug : String <<unique>>
+  name : String
+  description : String
+  latitude, longitude : Float
+  dwellMinutes : Integer [5..600]
+  active : Boolean
+}
+class Category {
+  slug : String <<unique>>
+  name : String
+  icon : String
+  sortOrder : Integer
+}
+
+Trip "1" *-- "1..6" Member : has >
+Trip "1" *-- "1..*" Leg : route consists of >
+Leg "1" *-- "0..*" Stop : suggested stops >
+Stop "1" *-- "0..*" Vote : receives >
+Member "1" -- "0..*" Vote : casts >
+Stop "0..*" --> "1" POI : refers to
+Member "*" -- "*" Category : interests
+POI "*" -- "1..*" Category : belongs to
+note bottom of Vote : unique per (Stop, Member)
+@enduml

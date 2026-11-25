@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ trip.title }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm mb-4"><div class="card-body">
+      <h1 class="h3">{{ trip.title }}</h1>
+      <p class="mb-1">{{ trip.start_name }} → {{ trip.dest_name }}</p>
+      <p class="text-muted mb-0">Start {{ trip.start_datetime|date:"D j M Y, H:i" }} · {{ trip.days }} day(s) · {{ trip.daily_hours }} active hours per day</p>
+    </div></div>
+    <div class="card shadow-sm"><div class="card-header">Progress</div>
+      <ul class="list-group list-group-flush">
+        {% for label, done, url, button in steps %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{% if done %}✅{% else %}⬜{% endif %} {{ label }}</span>
+            {% if url %}<a class="btn btn-sm btn-outline-primary" href="{{ url }}">{{ button }}</a>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-4" id="invite"><div class="card-header">Invite your group</div><div class="card-body">
+      {% if trip.invite_active %}
+        <label class="form-label small text-muted">Invitation link</label>
+        <div class="input-group mb-2">
+          <input class="form-control" id="invite-link" readonly value="{{ invite_url }}" onclick="this.select()">
+          <button class="btn btn-outline-primary" type="button"
+                  onclick="navigator.clipboard.writeText(document.getElementById('invite-link').value); this.textContent='Copied ✔'">Copy</button>
+        </div>
+        <div class="small text-muted mb-2">Code: <code>{{ trip.code }}</code></div>
+      {% else %}
+        <div class="alert alert-secondary py-2">Invitation closed.</div>
+      {% endif %}
+      {% if member.is_organizer %}
+        <form method="post" action="{% url 'trips:invite_toggle' trip.code %}">{% csrf_token %}
+          <button class="btn btn-sm btn-outline-secondary">{% if trip.invite_active %}Close invitation{% else %}Re-open invitation{% endif %}</button>
+        </form>
+      {% endif %}
+    </div></div>
+    <div class="card shadow-sm mb-4"><div class="card-header">Members ({{ members|length }})</div>
+      <ul class="list-group list-group-flush">
+        {% for m in members %}
+          <li class="list-group-item">
+            <strong>{{ m.display_name }}</strong>{% if m.is_organizer %} <span class="badge bg-primary">organiser</span>{% endif %}
+            <div class="small text-muted">{% for c in m.interests.all %}{{ c.icon }} {{ c.name }}{% if not forloop.last %}, {% endif %}{% empty %}no interests chosen yet{% endfor %}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="card shadow-sm mb-4"><div class="card-body small">
+      <div class="text-muted mb-1">Your personal link (to continue on another device):</div>
+      <input class="form-control form-control-sm" readonly value="{{ own_link }}" onclick="this.select()">
+    </div></div>
+    {% if member.is_organizer %}
+      <form method="post" action="{% url 'trips:delete' trip.code %}" onsubmit="return confirm('Delete this trip for everybody?');">{% csrf_token %}
+        <button class="btn btn-sm btn-outline-danger">Delete trip</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Interests{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card shadow-sm"><div class="card-body">
+    <h1 class="h4">Your interests</h1>
+    <p class="text-muted">Choose what you would like to see on the way. Stop suggestions match the interests of the whole group.</p>
+    <form method="post">{% csrf_token %}
+      {% for cb in form.interests %}
+        <div class="form-check mb-2">
+          {{ cb.tag }}
+          <label class="form-check-label" for="{{ cb.id_for_label }}">{{ cb.choice_label }}</label>
+        </div>
+      {% endfor %}
+      <button class="btn btn-primary mt-2">Save interests</button>
+    </form>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card shadow-sm"><div class="card-header">The group</div>
+    <ul class="list-group list-group-flush">
+      {% for m in members %}
+        <li class="list-group-item"><strong>{{ m.display_name }}</strong>
+          <div class="small text-muted">{% for c in m.interests.all %}{{ c.icon }} {{ c.name }}{% if not forloop.last %}, {% endif %}{% empty %}nothing chosen yet{% endfor %}</div></li>
+      {% endfor %}
+    </ul></div></div>
+</div>
+<script>document.querySelectorAll("input[type=checkbox]").forEach(function (e) { e.classList.add("form-check-input"); });</script>
+{% endblock %}

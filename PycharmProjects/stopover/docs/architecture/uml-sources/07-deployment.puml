@@ -1,0 +1,50 @@
+@startuml
+skinparam dpi 220
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam node {
+  BackgroundColor #EAF1FB
+  BorderColor #2F5496
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3864
+}
+skinparam database {
+  BackgroundColor #F2F2F2
+  BorderColor #595959
+}
+skinparam cloud {
+  BackgroundColor #F2F2F2
+  BorderColor #595959
+}
+top to bottom direction
+
+node "Client device" <<device>> {
+  node "Web browser" <<execution environment>> {
+    artifact "HTML pages\nBootstrap 5, HTMX" as PAGES
+  }
+}
+
+node "Application host (Docker container)" <<device>> {
+  node "gunicorn + WhiteNoise" <<execution environment>> {
+    artifact "StopOver\n(Django 5, Python 3.12)" as APP
+    artifact "data/*.csv\n(POIs, categories, places)" as CSV
+  }
+}
+
+node "Database host" <<device>> {
+  database "PostgreSQL" as DB
+}
+
+cloud "Internet services" {
+  node "OpenRouteService" <<external>> as ORS
+  node "Nominatim" <<external>> as NOM
+}
+
+PAGES -- APP : HTTPS (HTML, HTMX partials)
+APP -- DB : SQL (psycopg)
+APP ..> ORS : HTTPS REST
+APP ..> NOM : HTTPS REST
+@enduml

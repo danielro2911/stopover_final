@@ -1,0 +1,38 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}StopOver{% endblock %} – StopOver</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <style>
+    .stop-card .badge-cat { font-weight: 400; }
+    .timeline { border-left: 3px solid #dee2e6; margin-left: .5rem; padding-left: 1rem; }
+    .timeline .item { margin-bottom: .75rem; position: relative; }
+    .timeline .item::before { content: ""; position: absolute; left: -1.4rem; top: .45rem; width: .7rem; height: .7rem;
+                              border-radius: 50%; background: #0d6efd; }
+    .timeline .item.stop::before { background: #198754; }
+    #invite:target { box-shadow: 0 0 0 3px #0d6efd; }
+    .htmx-request { opacity: .6; transition: opacity .2s; }
+  </style>
+</head>
+<body class="bg-light" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-3">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'trips:home' %}">🚗 StopOver</a>
+    {% if trip and member %}<span class="navbar-text text-white-50 small">{{ trip.title }} · {{ member.display_name }}</span>{% endif %}
+  </div>
+</nav>
+<main class="container pb-5">
+  {% for message in messages %}
+    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+      {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+  {% if trip and member and not public %}{% include "trips/_nav.html" %}{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/htmx.min.js' %}"></script>
+</body>
+</html>
