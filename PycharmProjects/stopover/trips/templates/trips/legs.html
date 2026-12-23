@@ -12,7 +12,7 @@
     {% if member.is_organizer %}
     <div class="d-flex gap-2">
       <form method="post" action="{% url 'trips:leg_mode' trip.code leg.id %}" class="d-flex gap-2">{% csrf_token %}
-        <select name="mode" class="form-select form-select-sm" onchange="this.form.submit()">
+        <select name="mode" class="form-select form-select-sm" aria-label="Transport mode for leg {{ leg.order }} onchange="this.form.submit()">
           <option value="car" {% if leg.mode == 'car' %}selected{% endif %}>🚗 Car</option>
           <option value="bike" {% if leg.mode == 'bike' %}selected{% endif %}>🚲 Bike</option>
           <option value="hike" {% if leg.mode == 'hike' %}selected{% endif %}>🥾 Hiking</option>
@@ -31,10 +31,10 @@
 {% if member.is_organizer %}
 <div class="card shadow-sm"><div class="card-header">Add a waypoint (splits a leg)</div><div class="card-body">
   <form method="post" action="{% url 'trips:leg_split' trip.code %}" class="row g-2 align-items-end">{% csrf_token %}
-    <div class="col-md-5"><label class="form-label small">Split leg</label>
-      <select name="leg" class="form-select">{% for leg in legs %}<option value="{{ leg.id }}">Leg {{ leg.order }}: {{ leg.from_name }} → {{ leg.to_name }}</option>{% endfor %}</select></div>
-    <div class="col-md-5"><label class="form-label small">New waypoint (town or “lat, lon”)</label>
-      <input name="place" class="form-control" required maxlength="120" placeholder="e.g. Cochem"></div>
+    <div class="col-md-5"><label class="form-label small" for="split-leg">Split leg</label>
+      <select id="split-leg" name="leg" class="form-select">{% for leg in legs %}<option value="{{ leg.id }}">Leg {{ leg.order }}: {{ leg.from_name }} → {{ leg.to_name }}</option>{% endfor %}</select></div>
+    <div class="col-md-5"><label class="form-label small" for="new-waypoint">New waypoint (town or “lat, lon”)</label>
+      <input id="new-waypoint" name="place" class="form-control" required maxlength="120" placeholder="e.g. Cochem"></div>
     <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
   </form>
   <div class="form-text mt-2">Splitting or merging resets the stop suggestions of the affected leg.</div>
