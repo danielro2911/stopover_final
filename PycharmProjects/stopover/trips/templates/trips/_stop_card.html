@@ -13,16 +13,16 @@
         <form method="post" action="{% url 'trips:vote' trip.code stop.id %}"
               hx-post="{% url 'trips:vote' trip.code stop.id %}" hx-target="#stop-{{ stop.id }}" hx-swap="outerHTML">
           {% csrf_token %}<input type="hidden" name="value" value="up">
-          <button class="btn btn-sm {% if stop.my_vote == 1 %}btn-success{% else %}btn-outline-success{% endif %}" aria-label="Thumbs up">👍 {{ stop.ups }}</button>
+          <button class="btn btn-sm {% if stop.my_vote == 1 %}btn-success{% else %}btn-outline-success{% endif %}" aria-label="Vote thumbs up for {{ stop.poi.name }}">👍 {{ stop.ups }}</button>
         </form>
         <form method="post" action="{% url 'trips:vote' trip.code stop.id %}"
               hx-post="{% url 'trips:vote' trip.code stop.id %}" hx-target="#stop-{{ stop.id }}" hx-swap="outerHTML">
           {% csrf_token %}<input type="hidden" name="value" value="down">
-          <button class="btn btn-sm {% if stop.my_vote == -1 %}btn-danger{% else %}btn-outline-danger{% endif %}" aria-label="Thumbs down">👎 {{ stop.downs }}</button>
+          <button class="btn btn-sm {% if stop.my_vote == -1 %}btn-danger{% else %}btn-outline-danger{% endif %}" aria-label="Vote thumbs down for {{ stop.poi.name }}">👎 {{ stop.downs }}</button>
         </form>
         {% if member.is_organizer %}
         <form method="post" action="{% url 'trips:stop_remove' trip.code stop.id %}" onsubmit="return confirm('Remove this stop?');">
-          {% csrf_token %}<button class="btn btn-sm btn-link text-muted" title="Remove stop">✕</button></form>
+          {% csrf_token %}<button class="btn btn-sm btn-link text-muted" title="Remove stop" aria-label="Remove {{ stop.poi.name }}">✕</button></form>
         {% endif %}
       </div>
     </div>
