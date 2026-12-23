@@ -6,25 +6,38 @@ services:
     environment:
       POSTGRES_DB: stopover
       POSTGRES_USER: stopover
-      POSTGRES_PASSWORD: stopover
-    ports:
-      - "5432:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stopover -d stopover"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   web:
     build: .
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+        
     environment:
       DJANGO_DEBUG: "0"
-      DJANGO_SECRET_KEY: change-me-in-production
+      DJANGO_SECRET_KEY: $[DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
       DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:8000
+      
       POSTGRES_DB: stopover
       POSTGRES_USER: stopover
-      POSTGRES_PASSWORD: stopover
+      POSTGRES_PASSWORD: $[POSTGRES_SECRET_KEY:?Set POSTGRES_SECRET_KEY}
       POSTGRES_HOST: db
-      ORS_API_KEY: ""
+      POSTGRES_PORT: "5432"
+      POSTGRES_SSLMODE: disable
+      
+      ORS_API_KEY: ${ORS_API_KEY:-}
+      ONLINE_GEOCODING: "1"
+      
     ports:
       - "8000:8000"
 
