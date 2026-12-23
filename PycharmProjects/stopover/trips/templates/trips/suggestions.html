@@ -18,7 +18,7 @@
   <div class="col-lg-4">
     <div class="card shadow-sm mb-3 position-sticky" style="top:1rem">
       <div class="card-header">Time budget</div>
-      <div class="card-body" id="budget-mini" hx-get="{% url 'trips:budget_partial' trip.code %}"
+      <div class="card-body" id="budget-mini" aria-live="polite" hx-get="{% url 'trips:budget_partial' trip.code %}"
            hx-trigger="load, votesChanged from:body, every 15s">
         <span class="text-muted small">Calculating …</span>
       </div>
@@ -26,9 +26,9 @@
     {% if member.is_organizer %}
     <div class="card shadow-sm"><div class="card-header">Add a stop manually</div><div class="card-body">
       <form method="post" action="{% url 'trips:stop_add' trip.code %}">{% csrf_token %}
-        <label class="form-label small">Leg</label>
-        <select name="leg" class="form-select form-select-sm mb-2">{% for leg in trip.legs.all %}<option value="{{ leg.id }}">Leg {{ leg.order }}: {{ leg.from_name }} → {{ leg.to_name }}</option>{% endfor %}</select>
-        <label class="form-label small">POI</label>
+        <label class="form-label small" for="id_leg">Leg</label>label>
+        <select id="id_leg" name="leg" class="form-select form-select-sm mb-2">{% for leg in trip.legs.all %}<option value="{{ leg.id }}">Leg {{ leg.order }}: {{ leg.from_name }} → {{ leg.to_name }}</option>{% endfor %}</select>
+        <label class="form-label small" for="id_poi">POI</label>
         {{ manual_form.poi }}
         <button class="btn btn-sm btn-outline-primary mt-2">Add</button>
       </form>
