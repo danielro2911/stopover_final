@@ -31,15 +31,35 @@ def estimate_route(mode, a, b):
 
 
 def _ors(mode, a, b):
+    url = (
+        "https://api.heigit.org/openrouteservice/v2/directions/"
+        f"{ORS_PROFILE[mode]}"
+    )
+
     resp = requests.post(
-        f"https://api.openrouteservice.org/v2/directions/{ORS_PROFILE[mode]}",
-        json={"coordinates": [[a[1], a[0]], [b[1], b[0]]]},
-        headers={"Authorization": settings.STOPOVER["ORS_API_KEY"], "Content-Type": "application/json"},
+        url,
+        json={
+            "coordinates": [
+                [a[1], a[0]],
+                [b[1], b[0]]
+            ]
+        },
+        headers={
+            "Authorization": settings.STOPOVER["ORS_API_KEY"],
+            "Content-Type": "application/json"
+        },
         timeout=8,
     )
+
     resp.raise_for_status()
+
     summary = resp.json()["routes"][0]["summary"]
-    return RouteResult(summary["distance"] / 1000, summary["duration"] / 60, False)
+
+    return RouteResult(
+        summary["distance"] / 1000,
+        summary["duration"] / 60,
+        False
+    )
 
 
 def get_route(mode, a, b):
