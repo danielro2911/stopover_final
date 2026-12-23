@@ -39,8 +39,8 @@
 
 {% if not public %}
 <div class="card shadow-sm d-print-none"><div class="card-body">
-  <label class="form-label small text-muted">Read-only link to share this plan (anyone with the link can view it):</label>
-  <input class="form-control" readonly value="{{ share_url }}" onclick="this.select()">
+  <label class="form-label small text-muted" for="plan-share-link">Read-only link to share this plan (anyone with the link can view it):</label>
+  <input id="plan-share-link" class="form-control" readonly value="{{ share_url }}" onclick="this.select()">
 </div></div>
 {% endif %}
 {% endblock %}
