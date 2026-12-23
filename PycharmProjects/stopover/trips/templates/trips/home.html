@@ -15,7 +15,7 @@
       <p class="text-muted small">No account needed – just a code or link from your friend.</p>
       <form method="post" action="{% url 'trips:join_code' %}">{% csrf_token %}
         <div class="input-group">
-          <input class="form-control" name="code" placeholder="Invitation code" required maxlength="24">
+          <input class="form-control" name="code" aria-label="Invitation code" placeholder="Invitation code" required maxlength="24">
           <button class="btn btn-outline-primary">Join</button>
         </div>
       </form>
