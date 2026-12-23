@@ -81,6 +81,9 @@ if env("POSTGRES_DB"):
             "PASSWORD": env("POSTGRES_PASSWORD", "stopover"),
             "HOST": env("POSTGRES_HOST", "localhost"),
             "PORT": env("POSTGRES_PORT", "5432"),
+            "OPTIONS": {
+            "sslmode": env("POSTGRES_SSLMODE", "prefer"),
+            },
         }
     }
 else:  # quick try-out without a database server
