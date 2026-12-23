@@ -272,7 +272,7 @@ docs/               Technical and project documentation
 
 - **Repository URL:** `(https://github.com/danielro2911/stopover_final)`
 - **Submission branch:** `main`
-- **Final commit SHA:** `<INSERT FINAL SHA AFTER ACCESSIBILITY AND DOCKER CHANGES>`
+- **Final commit SHA:** `83b0293ed8cfc809df8913d162d7fbcc03eae3af`
 - **Reference-route test date:** 22 December 2026
 - **Lighthouse, axe, POI and deployment test date:** 23 December 2026
 - **Acceptance test date:** `23.12.2026`
