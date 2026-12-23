@@ -6,7 +6,9 @@
   {% else %}<span class="badge text-bg-danger">✖ too much</span>{% endif %}
   <strong class="ms-1">{{ r.percent }} %</strong> <span class="text-muted small">of {{ r.available_minutes|minutes }}</span>
 </div>
-<div class="progress mb-2" style="height: 14px" role="progressbar" aria-valuenow="{{ r.percent }}" aria-valuemin="0" aria-valuemax="100">
+
+<div class="progress mb-2" style="height: 14px" role="progressbar" aria-label="Time budget utilization" aria-valuenow="{{ r.percent }}" aria-valuemin="0" aria-valuemax="100">
+  
   <div class="progress-bar {% if r.status == 'fits' %}bg-success{% elif r.status == 'tight' %}bg-warning{% else %}bg-danger{% endif %}"
        style="width: {{ r.utilisation|bar_width }}%"></div>
 </div>
