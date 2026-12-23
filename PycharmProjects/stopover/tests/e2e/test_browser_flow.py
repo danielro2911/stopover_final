@@ -16,18 +16,32 @@ pytestmark = [pytest.mark.e2e, pytest.mark.django_db(transaction=True)]
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")  # Playwright's event loop vs. the Django ORM in the test
 
 
-@pytest.fixture(scope="module")
-def browser():
+@pytest.fixture(
+    scope="module",
+    params=["chromium", "firefox", "webkit"]
+)
+def browser(request):
+    browser_name = request.param
+
     with playwright_sync.sync_playwright() as p:
-        kwargs = {"headless": True, "args": ["--no-sandbox"]}
-        if os.environ.get("PLAYWRIGHT_CHROMIUM"):
-            kwargs["executable_path"] = os.environ["PLAYWRIGHT_CHROMIUM"]
-        try:
-            b = p.chromium.launch(**kwargs)
-        except Exception as exc:  # browser binary not installed
-            pytest.skip(f"No Chromium available: {exc}")
-        yield b
-        b.close()
+        browser_type = getattr(p, browser_name)
+
+        kwargs = {"headless": True}
+
+        if (
+            browser_name == "chromium"
+            and os.environ.get("PLAYWRIGHT_CHROMIUM")
+        ):
+            kwargs["executable_path"] = os.environ[
+                "PLAYWRIGHT_CHROMIUM"
+            ]
+
+        browser = browser_type.launch(**kwargs)
+
+        yield browser
+
+        browser.close()
+
 
 
 @pytest.fixture
