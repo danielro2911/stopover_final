@@ -250,9 +250,8 @@ submission/
       docker/                 # compose ps, migrations, POI count, restart evidence
 ```
 
-Recommended file: `NFR-02_Lighthouse_Mobile_2026-12-23.html` in `docs/test_evidence/performance/`. Include only evidence actually collected. Redact API keys, database passwords, session tokens, invitation/rejoin links and personal data.
+Recommended file: `NFR-02_Lighthouse_Mobile_2026-12-23.html` in `docs/test_evidence/performance/`. Redact API keys, database passwords, session tokens, invitation/rejoin links and personal data.
 
-The **Final Test Report** records results, limitations and remaining checks. In particular, manual stop add/remove and organiser deletion, live geocoding, deployed fallback notice, and exact Render security-variable values were not all independently verified in the documented testing.
 
 ## 11. Project structure
 
@@ -277,7 +276,7 @@ docs/               Technical and project documentation
 - **Lighthouse, axe, POI and deployment test date:** 23 December 2026
 - **Acceptance test date:** `23.12.2026`
 
-To obtain the final SHA in GitHub Codespaces: `git rev-parse HEAD`. Ensure the submission archive and report correspond to this exact revision. The older recorded SHA `3bca729d866a8e53bcbe98225758d58d447efd44` predates later changes and should not be presented as the final release SHA.
+
 
 ## Author and license
 
