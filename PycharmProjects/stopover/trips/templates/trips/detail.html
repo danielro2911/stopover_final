@@ -22,10 +22,10 @@
   <div class="col-lg-5">
     <div class="card shadow-sm mb-4" id="invite"><div class="card-header">Invite your group</div><div class="card-body">
       {% if trip.invite_active %}
-        <label class="form-label small text-muted">Invitation link</label>
+        <label class="form-label small text-muted" for="invite-link">Invitation link</label>
         <div class="input-group mb-2">
           <input class="form-control" id="invite-link" readonly value="{{ invite_url }}" onclick="this.select()">
-          <button class="btn btn-outline-primary" type="button"
+          <button class="btn btn-outline-primary" type="button" aria-label="Copy invitation link"
                   onclick="navigator.clipboard.writeText(document.getElementById('invite-link').value); this.textContent='Copied ✔'">Copy</button>
         </div>
         <div class="small text-muted mb-2">Code: <code>{{ trip.code }}</code></div>
