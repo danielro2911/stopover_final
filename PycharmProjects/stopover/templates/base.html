@@ -14,13 +14,20 @@
     .timeline .item.stop::before { background: #198754; }
     #invite:target { box-shadow: 0 0 0 3px #0d6efd; }
     .htmx-request { opacity: .6; transition: opacity .2s; }
+    .nav-link:not(.active) {
+        color: #0047AB;
+    }
+    .nav-link:not(.active):hover,
+    .nav-link:not(.active):focus {
+        color: #003580;
+    }
   </style>
 </head>
 <body class="bg-light" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-3">
   <div class="container">
     <a class="navbar-brand" href="{% url 'trips:home' %}">🚗 StopOver</a>
-    {% if trip and member %}<span class="navbar-text text-white-50 small">{{ trip.title }} · {{ member.display_name }}</span>{% endif %}
+    {% if trip and member %}<span class="navbar-text text-white small">{{ trip.title }} · {{ member.display_name }}</span>{% endif %}
   </div>
 </nav>
 <main class="container pb-5">
