@@ -50,7 +50,7 @@
     </div>
     <div class="card shadow-sm mb-4"><div class="card-body small">
       <div class="text-muted mb-1">Your personal link (to continue on another device):</div>
-      <input class="form-control form-control-sm" readonly value="{{ own_link }}" onclick="this.select()">
+      <input class="form-control form-control-sm" aria-label="Personal Invitation code" readonly value="{{ own_link }}" onclick="this.select()">
     </div></div>
     {% if member.is_organizer %}
       <form method="post" action="{% url 'trips:delete' trip.code %}" onsubmit="return confirm('Delete this trip for everybody?');">{% csrf_token %}
