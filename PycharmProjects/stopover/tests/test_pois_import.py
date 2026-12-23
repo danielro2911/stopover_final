@@ -78,6 +78,6 @@ def test_export_roundtrip(db, tmp_path, cat_file):
 def test_shipped_sample_data_is_valid(db):
     """data/pois.csv that ships with the project must always import cleanly."""
     call_command("load_pois")
-    assert Category.objects.count() == 4 and POI.objects.count() >= 50
+    assert Category.objects.count() == 4 and POI.objects.count() == 60
     with pytest.raises(CommandError):
         call_command("load_pois", pois="does-not-exist.csv")
