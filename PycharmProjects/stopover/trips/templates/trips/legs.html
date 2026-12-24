@@ -12,7 +12,7 @@
     {% if member.is_organizer %}
     <div class="d-flex gap-2">
       <form method="post" action="{% url 'trips:leg_mode' trip.code leg.id %}" class="d-flex gap-2">{% csrf_token %}
-        <select name="mode" class="form-select form-select-sm" aria-label="Transport mode for leg {{ leg.order }} onchange="this.form.submit()">
+        <select name="mode" class="form-select form-select-sm" aria-label="Transport mode for leg {{ leg.order }}" onchange="this.form.submit()">
           <option value="car" {% if leg.mode == 'car' %}selected{% endif %}>🚗 Car</option>
           <option value="bike" {% if leg.mode == 'bike' %}selected{% endif %}>🚲 Bike</option>
           <option value="hike" {% if leg.mode == 'hike' %}selected{% endif %}>🥾 Hiking</option>
