@@ -7,6 +7,4 @@
 | `requirements/` | Pointer to the requirements chapter of the portfolio |
 | `architecture/` | UML diagrams (PNG in `diagrams/`, sources in `uml-sources/`) |
 | `implementation/` | Code documentation, generated module and endpoint reference, test report |
-| `TECHNICAL_DEBT.md` | Open points, status of the non-functional requirements, technical debt |
-| `GIT_WORKFLOW.md` | Repository, branches, commit conventions, release tags |
 
