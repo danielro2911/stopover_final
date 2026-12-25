@@ -7,4 +7,6 @@
 | `requirements/` | Pointer to the requirements chapter of the portfolio |
 | `architecture/` | UML diagrams (PNG in `diagrams/`, sources in `uml-sources/`) |
 | `implementation/` | Code documentation, generated module and endpoint reference, test report |
+| `test_evidence/` | test report, test evidence of acceptance & integration |
+
 
