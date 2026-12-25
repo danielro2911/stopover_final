@@ -90,11 +90,19 @@ def test_group_plans_a_trip_in_the_browser(live_server, browser, poi_data):
     expect(cards.first).to_be_visible()
     assert cards.count() >= 3
 
-    # 5  voting without a page reload (FR-08, FR-16): a marker set on `window` survives only if the page did not reload
+    # 5 voting without a page reload (FR-08, FR-16)
     organiser.evaluate("window.__marker = 'still-here'")
+
     first = cards.first
-    first.locator("button[aria-label='Thumbs up']").click()
-    expect(first.locator("button[aria-label='Thumbs up']")).to_contain_text("1")
+    up_button = first.locator("button[aria-label^='Vote thumbs up for']")
+
+    # Vote for the first suggested stop
+    up_button.click()
+
+    # Verify that the vote was updated
+    expect(up_button).to_contain_text("1")
+
+    # Verify that HTMX updated the page without a full reload
     assert organiser.evaluate("window.__marker") == "still-here"
 
     # 6  the time budget box updates itself after the vote (HTMX trigger "votesChanged")
