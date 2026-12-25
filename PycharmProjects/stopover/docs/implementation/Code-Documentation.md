@@ -83,5 +83,3 @@ shipped `data/pois.csv`.
 
 ## 8. Reference
 * `Module-Reference.md` – generated list of URLs, modules, classes and functions (`python tools/gen_code_docs.py`)
-* `../TECHNICAL_DEBT.md` – open points and non-functional status
-* `../GIT_WORKFLOW.md` – repository and commit plan
