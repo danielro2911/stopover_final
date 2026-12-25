@@ -29,6 +29,3 @@ Must requirements are never cut.
 
 **Definition of Done:** acceptance criteria fulfilled · tests green (CI) · pull request self-reviewed · documented · merged into `main`.
 **Cadence:** weekly planning (refill *Ready*), weekly review + short retrospective. **Metrics:** cycle time, throughput per week.
-
-## 3. Ticket overview
-See `Kanban-Backlog.csv`. Tickets are named `T-nn`; commit messages and branches refer to them (see `docs/GIT_WORKFLOW.md`).
